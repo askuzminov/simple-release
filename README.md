@@ -425,7 +425,7 @@ Check commit message with husky:
 Husky v9+ (`.husky/commit-msg`):
 
 ```bash
-simple-release-lint $1
+simple-release-lint "$1"
 ```
 
 Husky v4 (`package.json`):
@@ -437,6 +437,8 @@ Husky v4 (`package.json`):
   }
 }
 ```
+
+The argument is the file with the message. Without it the file comes from the variables of Husky v4, then from git, so worktrees and submodules work in both cases.
 
 ### Schemas of message
 
@@ -780,7 +782,7 @@ Create release manually on GitHub → Releases → Draft new release → select 
 
 ```diff
 -npx commitlint --edit $1
-+simple-release-lint $1
++simple-release-lint "$1"
 ```
 
 Remove `commitlint` and `@commitlint/*` from devDependencies.

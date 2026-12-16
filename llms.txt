@@ -110,7 +110,7 @@ Order: `preversion` → write version → `version` → git commit/tag/push → 
 
 ```bash
 # .husky/commit-msg
-simple-release-lint $1
+simple-release-lint "$1"
 ```
 
 ## Links

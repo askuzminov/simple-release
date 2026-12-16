@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 
+import { execFileSync } from 'child_process';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
 import { rIgnore, rParse, whitelist } from './config';
 
 const { GIT_PARAMS, HUSKY_GIT_PARAMS } = process.env;
+const [, , file = GIT_PARAMS ?? HUSKY_GIT_PARAMS ?? ''] = process.argv;
 
-const commit = readFileSync(resolve(GIT_PARAMS ?? HUSKY_GIT_PARAMS ?? '.git/COMMIT_EDITMSG'), 'utf8');
+/** Where git keeps the message: in a worktree and in a submodule `.git` is a file, not a directory */
+function getGitFile(): string {
+  return execFileSync('git', ['rev-parse', '--git-path', 'COMMIT_EDITMSG'], { encoding: 'utf8' }).trim();
+}
+
+const commit = readFileSync(resolve(file !== '' ? file : getGitFile()), 'utf8');
 
 const parsed = rParse.exec(commit);
 const example = `
