@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit guidelines.
 
+## [v1.3.3](https://github.com/askuzminov/simple-release/compare/v1.3.2...v1.3.3) (2026-12-16)
+
+### Bug Fixes
+
+- **lint**: find the commit message in worktrees and submodules ([8493eaa](https://github.com/askuzminov/simple-release/commit/8493eaa3c7de7f8042afcf35402789265661621a))
+
+  The file is taken from the argument of the hook, without it from git: in a worktree and in a submodule .git is a file, so .git/COMMIT_EDITMSG does not exist there.
+
+
 ## [v1.3.2](https://github.com/askuzminov/simple-release/compare/v1.3.1...v1.3.2) (2026-08-26)
 
 ### Bug Fixes
